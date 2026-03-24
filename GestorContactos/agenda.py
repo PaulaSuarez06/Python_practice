@@ -15,14 +15,27 @@ def guardar_contactos():
     with open(ARCHIVO, "w") as f:
         json.dump(contactos, f)
 
+def vaciar_contactos():
+    print("¿Estás seguro de que quieres borrar toda la agenda? (s/n)")
+    respuesta = input()
+    if (respuesta == "s"):
+        contactos.clear()
+        guardar_contactos()
+        print("Agenda vaciada correctamente")
+    else:
+        print("Operación cancelada") 
+
 
 def menu():
     print("=== MI AGENDA ===")
+    numero_contactos = len(contactos)
+    print(f"Número de contactos {numero_contactos}")
     print("1. Añadir contacto")
     print("2. Ver contactos")
     print("3. Buscar contacto")
     print("4. Eliminar contacto")
-    print("5. Salir")
+    print("5. Vaciar contactos")
+    print("6. Salir")
 
 
 contactos = cargar_contactos()
@@ -89,6 +102,7 @@ def eliminar_contactos():
 while True:
     menu()
     print("Mi agenda")
+    
     opcion = input("Elige una opción: ")
 
     if opcion == "1":
@@ -99,7 +113,9 @@ while True:
         buscar_contactos()
     elif opcion =="4":    
         eliminar_contactos()
-    elif opcion == "5":
+    elif opcion =="5":    
+        vaciar_contactos()
+    elif opcion == "6":
         print("Hasta luego!")
         break
     else:
